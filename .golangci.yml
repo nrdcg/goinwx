@@ -6,7 +6,9 @@ formatters:
     - gofumpt
   settings:
     gofumpt:
-      extra-rules: true
+      extra:
+        clothe-returns: true
+        group-params: true
 
 linters:
   default: all
@@ -17,7 +19,9 @@ linters:
     - errname # Require a breaking change.
     - exhaustive
     - exhaustruct
+    - exhaustruct_v5
     - forcetypeassert
+    - gomodguard
     - lll
     - mnd
     - nlreturn
@@ -31,6 +35,7 @@ linters:
     - wrapcheck
     - noinlineerr
     - wsl # deprecated
+    - goconst # the detection of structtags create false positives
 
   settings:
     depguard:
